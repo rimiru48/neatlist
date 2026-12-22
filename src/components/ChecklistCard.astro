@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCategoryMeta } from '../config/site';
+
+interface Props {
+  entry: CollectionEntry<'checklists'>;
+}
+
+const { entry } = Astro.props;
+const category = getCategoryMeta(entry.data.category);
+const totalItems = entry.data.checklistSections.reduce(
+  (sum, section) => sum + section.items.length,
+  0,
+);
+---
+
+<a
+  href={`/checklists/${entry.id}/`}
+  class="checklist-card"
+  style={`--cat-soft: ${category.accentSoft}; --cat-dark: ${category.accentDark};`}
+>
+  <div class="checklist-card-media">
+    <img
+      src={`/pins/${entry.id}-v1.png`}
+      alt={`${entry.data.title} Pinterest preview`}
+      width="1000"
+      height="1500"
+      loading="lazy"
+    />
+  </div>
+  <div class="checklist-card-body">
+    <div>
+      <span class="category-chip">{category.shortName}</span>
+      <h3>{entry.data.title}</h3>
+      <p>{entry.data.seoDescription}</p>
+    </div>
+    <div class="checklist-meta">
+      <span>{totalItems} items</span>
+      <span>•</span>
+      <span>{entry.data.estimatedTime}</span>
+      <span>•</span>
+      <span>{entry.data.difficulty}</span>
+    </div>
+  </div>
+</a>

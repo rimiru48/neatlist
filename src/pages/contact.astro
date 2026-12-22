@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Contact NeatList"
+  description="Get in touch with the NeatList editorial team for checklist requests, corrections, or partnership inquiries."
+  canonicalPath="/contact/"
+>
+  <section class="static-page">
+    <div class="container article-container">
+      <div class="static-card prose">
+        <span class="kicker">Get In Touch</span>
+        <h1>Contact Us</h1>
+        <p>
+          Have an idea for a new printable checklist, noticed a broken link, or want to reach out
+          about partnerships? Send us a quick note.
+        </p>
+        <h2>Email</h2>
+        <p>
+          <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
+        </p>
+        <h2>What to Include</h2>
+        <ul>
+          <li>For checklist suggestions: share the topic, season, or household challenge.</li>
+          <li>For corrections: include the page URL and the specific line we should update.</li>
+        </ul>
+        <p>We review inbox messages regularly and appreciate every helpful reader suggestion.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="Read the NeatList privacy policy covering browser local storage, analytics cookies, advertising partners, and external links."
+  canonicalPath="/privacy-policy/"
+>
+  <section class="static-page">
+    <div class="container article-container">
+      <div class="static-card prose">
+        <span class="kicker">Legal</span>
+        <h1>Privacy Policy</h1>
+        <p><em>Last updated: December 2026</em></p>
+        <p>
+          Your privacy matters to <strong>{SITE.name}</strong> ({SITE.domain}). This policy
+          explains what limited information is processed when you browse our checklists.
+        </p>
+        <h2>1. Interactive Checklist Progress</h2>
+        <p>
+          When you check off items in an interactive checklist, your progress is stored strictly in
+          your own browser using <code>localStorage</code>. We do not send or store your checklist
+          selections on our servers. You can clear them anytime by clicking <strong>Reset</strong>{' '}
+          or clearing your browser site data.
+        </p>
+        <h2>2. Analytics</h2>
+        <p>
+          We may use privacy-respecting aggregate analytics (such as Google Analytics 4) to
+          understand which checklists are most helpful, page load performance, and general referral
+          sources (such as Pinterest).
+        </p>
+        <h2>3. Advertising &amp; Cookies</h2>
+        <p>
+          Third-party ad partners (including Google AdSense or Mediavine Journey, when enabled) may
+          use cookies or similar technologies to serve and measure advertisements based on prior
+          visits to this and other websites. You can manage personalized ad preferences through your
+          browser settings or Google Ad Settings.
+        </p>
+        <h2>4. External &amp; Affiliate Links</h2>
+        <p>
+          Our pages may link to external websites such as Pinterest or Amazon. Once you leave{' '}
+          {SITE.domain}, the privacy policies of those external websites apply.
+        </p>
+        <h2>5. Contact</h2>
+        <p>
+          If you have any questions about this Privacy Policy, please email us at{' '}
+          <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

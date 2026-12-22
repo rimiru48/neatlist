@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Affiliate & Advertising Disclosure"
+  description="Read NeatList's FTC-compliant affiliate and advertising disclosure, including Amazon Associates participation."
+  canonicalPath="/disclosure/"
+>
+  <section class="static-page">
+    <div class="container article-container">
+      <div class="static-card prose">
+        <span class="kicker">Transparency</span>
+        <h1>Affiliate &amp; Advertising Disclosure</h1>
+        <p><em>Last updated: December 2026</em></p>
+        <p>
+          All printable checklists and interactive trackers on <strong>{SITE.name}</strong> are
+          free to use. To keep the site running without paywalls, we may earn modest revenue from
+          display advertising and qualifying affiliate links.
+        </p>
+        <h2>Amazon Associates Disclosure</h2>
+        <p>
+          As an Amazon Associate, {SITE.name} earns from qualifying purchases. When you click a
+          recommended supply link and purchase an item on Amazon, we may receive a small referral
+          commission at no additional cost to you.
+        </p>
+        <h2>Editorial Independence</h2>
+        <p>
+          Recommended supply lists exist purely to save time when gathering everyday household
+          tools (such as microfiber cloths, glass meal-prep containers, or packing cubes). We never
+          require a purchase to use any checklist, and you should always compare options or use what
+          you already own first.
+        </p>
+        <h2>Sponsored Content &amp; Pinterest</h2>
+        <p>
+          Any future sponsored content or commercial partnership on {SITE.domain} or Pinterest will
+          be clearly disclosed upfront in accordance with FTC guidelines.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="About NeatList"
+  description="Learn how NeatList creates practical, printable, and interactive checklists for home cleaning, meal prep, travel packing, and life organization."
+  canonicalPath="/about/"
+>
+  <section class="static-page">
+    <div class="container article-container">
+      <div class="static-card prose">
+        <span class="kicker">About</span>
+        <h1>Simple checklists for calmer days.</h1>
+        <p>
+          <strong>{SITE.name}</strong> publishes free, realistic checklists, schedules, and
+          step-by-step routines designed for everyday households. Instead of bloated 40-page
+          planners or unrealistic weekend cleaning marathons, every guide focuses on clear actions
+          you can actually finish.
+        </p>
+        <h2>How Our Guides Work</h2>
+        <ul>
+          <li>
+            <strong>Interactive &amp; private:</strong> Checkboxes save locally inside your own
+            browser with no login, account, or email wall required.
+          </li>
+          <li>
+            <strong>Ready for paper:</strong> Every guide includes a dedicated print stylesheet so
+            clicking <em>Print / Save PDF</em> produces a clean, ink-friendly worksheet.
+          </li>
+          <li>
+            <strong>Built to share:</strong> Each article pairs with a vertical reference card
+            tailored for saving to Pinterest boards.
+          </li>
+        </ul>
+        <h2>Editorial Standards</h2>
+        <p>
+          We organize guides around realistic time budgets, clear safety notes (such as standard
+          USDA refrigerated food-storage windows and airline cabin liquid/battery guidance), and
+          practical tips readers can adapt to small apartments or busy family homes.
+        </p>
+        <p>
+          Have a checklist request or spot something we should improve? Reach out anytime through
+          our <a href="/contact/">Contact page</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

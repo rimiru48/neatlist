@@ -1,0 +1,80 @@
+name: Daily Auto-Publish Checklist & Pins
+
+on:
+  schedule:
+    # Runs daily at 13:00 UTC (8:00 AM EST / 9:00 AM EDT / 10:00 PM JST)
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'Number of checklist posts to generate'
+        required: false
+        default: '1'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Ensure Chromium is available for pin rendering
+        run: |
+          if [ -x /usr/bin/google-chrome ] || command -v chromium >/dev/null 2>&1 || command -v chromium-browser >/dev/null 2>&1; then
+            echo "System Chrome/Chromium detected."
+          else
+            npx playwright-core install chromium
+          fi
+
+      - name: Generate new checklist article(s) and Pinterest pin PNGs
+        env:
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'gemini' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-4-hydrogen' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-4o-mini' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://neatlist.example.com' }}
+        run: |
+          COUNT="${{ github.event.inputs.count || '1' }}"
+          node scripts/generate-post.mjs --count "$COUNT"
+
+      - name: Build Astro site & RSS feeds
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://neatlist.example.com' }}
+          PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID || '' }}
+          PUBLIC_ADSENSE_ID: ${{ vars.PUBLIC_ADSENSE_ID || '' }}
+          PUBLIC_PINTEREST_VERIFY: ${{ vars.PUBLIC_PINTEREST_VERIFY || '' }}
+          PUBLIC_AMAZON_TAG: ${{ vars.PUBLIC_AMAZON_TAG || '' }}
+          PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL || '' }}
+        run: npm run build
+
+      - name: Verify build, PNG dimensions, and RSS compliance
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://neatlist.example.com' }}
+        run: npm run verify
+
+      - name: Commit & push generated article and pins
+        run: |
+          git config user.name "neatlist-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add src/content/checklists public/pins data/keyword-queue.json
+            git commit -m "chore(content): auto-publish checklist $(date -u +%Y-%m-%d)"
+            git push
+          else
+            echo "No new files to commit."
+          fi

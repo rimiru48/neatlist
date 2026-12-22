@@ -1,0 +1,31 @@
+{
+  "name": "neatlist",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Automated English checklist blog for Pinterest built with Astro 7 and Cloudflare Pages",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "render:pins": "node scripts/render-pins.mjs",
+    "generate:post": "node scripts/generate-post.mjs",
+    "export:csv": "node scripts/export-pinterest-csv.mjs",
+    "publish:pinterest": "node scripts/publish-pinterest-api.mjs",
+    "verify": "node scripts/verify-build.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/fraunces": "^5.3.2",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@google/genai": "^3.12.0",
+    "gray-matter": "^4.0.3",
+    "playwright-core": "^1.66.1"
+  }
+}

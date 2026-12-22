@@ -1,0 +1,36 @@
+---
+import { SITE } from '../config/site';
+
+interface Props {
+  checklistId: string;
+  pinTitle: string;
+  pinDescription: string;
+}
+
+const { checklistId, pinTitle, pinDescription } = Astro.props;
+const pageUrl = `${SITE.url}/checklists/${checklistId}/`;
+const mediaUrl = `${SITE.url}/pins/${checklistId}-v1.png`;
+const saveUrl = `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(pageUrl)}&media=${encodeURIComponent(mediaUrl)}&description=${encodeURIComponent(pinDescription)}`;
+---
+
+<div class="pin-box">
+  <span class="kicker">Save For Later</span>
+  <h3>Pin This Checklist</h3>
+  <p>Save this vertical sheet to your Pinterest board so it is easy to find next time.</p>
+  <img
+    src={`/pins/${checklistId}-v1.png`}
+    alt={pinTitle}
+    width="1000"
+    height="1500"
+    loading="lazy"
+  />
+  <a
+    id={`save-pinterest-${checklistId}`}
+    href={saveUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn btn-pinterest"
+  >
+    Save to Pinterest
+  </a>
+</div>

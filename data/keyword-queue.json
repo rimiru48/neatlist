@@ -1,0 +1,362 @@
+[
+  {
+    "slug": "weekly-cleaning-schedule-for-busy-households",
+    "topic": "Weekly Cleaning Schedule for Busy Households",
+    "primaryKeyword": "weekly cleaning schedule printable",
+    "category": "home-cleaning",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "published"
+  },
+  {
+    "slug": "sunday-meal-prep-checklist-2-hours",
+    "topic": "2-Hour Sunday Meal Prep Checklist",
+    "primaryKeyword": "sunday meal prep checklist printable",
+    "category": "meal-prep",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "published"
+  },
+  {
+    "slug": "carry-on-only-packing-checklist-7-days",
+    "topic": "7-Day Carry-On Only Packing Checklist",
+    "primaryKeyword": "7 day carry on packing checklist",
+    "category": "travel-packing",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "published"
+  },
+  {
+    "slug": "first-apartment-essentials-checklist",
+    "topic": "First Apartment Essentials Checklist Room by Room",
+    "primaryKeyword": "first apartment essentials checklist printable",
+    "category": "life-organization",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "published"
+  },
+  {
+    "slug": "spring-cleaning-checklist-room-by-room",
+    "topic": "Spring Cleaning Checklist Room by Room",
+    "primaryKeyword": "spring cleaning checklist room by room printable",
+    "category": "home-cleaning",
+    "evergreen": false,
+    "targetMonths": [2, 3, 4, 5],
+    "status": "pending"
+  },
+  {
+    "slug": "deep-clean-kitchen-checklist-weekend",
+    "topic": "Deep Clean Kitchen Checklist for a Weekend Reset",
+    "primaryKeyword": "deep clean kitchen checklist printable",
+    "category": "home-cleaning",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "monthly-home-maintenance-checklist",
+    "topic": "Monthly Home Maintenance Checklist for Homeowners",
+    "primaryKeyword": "monthly home maintenance checklist printable",
+    "category": "home-cleaning",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "30-minute-guest-ready-cleaning-checklist",
+    "topic": "30-Minute Guest-Ready Speed Cleaning Checklist",
+    "primaryKeyword": "30 minute cleaning checklist before guests",
+    "category": "home-cleaning",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "fall-home-reset-cleaning-checklist",
+    "topic": "Fall Home Reset and Cozy Season Cleaning Checklist",
+    "primaryKeyword": "fall cleaning checklist printable",
+    "category": "home-cleaning",
+    "evergreen": false,
+    "targetMonths": [8, 9, 10],
+    "status": "pending"
+  },
+  {
+    "slug": "holiday-hosting-house-cleaning-timeline",
+    "topic": "Holiday Hosting House Cleaning Timeline and Checklist",
+    "primaryKeyword": "holiday cleaning checklist timeline",
+    "category": "home-cleaning",
+    "evergreen": false,
+    "targetMonths": [10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "daily-night-reset-routine-checklist",
+    "topic": "15-Minute Evening Home Reset Routine Checklist",
+    "primaryKeyword": "daily night reset cleaning checklist",
+    "category": "home-cleaning",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "deep-clean-bathroom-checklist-step-by-step",
+    "topic": "Step-by-Step Deep Clean Bathroom Checklist",
+    "primaryKeyword": "deep clean bathroom checklist printable",
+    "category": "home-cleaning",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "move-out-cleaning-checklist-security-deposit",
+    "topic": "Move-Out Cleaning Checklist to Get Your Security Deposit Back",
+    "primaryKeyword": "move out cleaning checklist printable",
+    "category": "home-cleaning",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "laundry-schedule-for-families-checklist",
+    "topic": "Realistic Weekly Laundry Schedule for Families",
+    "primaryKeyword": "weekly laundry schedule printable",
+    "category": "home-cleaning",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "high-protein-meal-prep-grocery-checklist",
+    "topic": "High-Protein Weekly Meal Prep and Grocery Checklist",
+    "primaryKeyword": "high protein meal prep grocery list printable",
+    "category": "meal-prep",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "pantry-essentials-restock-checklist",
+    "topic": "Minimalist Pantry Essentials and Restock Checklist",
+    "primaryKeyword": "pantry essentials checklist printable",
+    "category": "meal-prep",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "fridge-organization-and-reset-checklist",
+    "topic": "30-Minute Fridge Cleanout and Organization Checklist",
+    "primaryKeyword": "fridge reset checklist printable",
+    "category": "meal-prep",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "freezer-meal-prep-stock-up-checklist",
+    "topic": "Budget Freezer Meal Prep and Inventory Checklist",
+    "primaryKeyword": "freezer meal inventory checklist printable",
+    "category": "meal-prep",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "back-to-school-lunchbox-prep-checklist",
+    "topic": "Stress-Free School Lunchbox Prep Checklist",
+    "primaryKeyword": "school lunch meal prep checklist",
+    "category": "meal-prep",
+    "evergreen": false,
+    "targetMonths": [7, 8, 9],
+    "status": "pending"
+  },
+  {
+    "slug": "summer-bbq-and-potluck-prep-checklist",
+    "topic": "Summer Backyard BBQ and Potluck Prep Checklist",
+    "primaryKeyword": "summer bbq hosting checklist printable",
+    "category": "meal-prep",
+    "evergreen": false,
+    "targetMonths": [5, 6, 7, 8],
+    "status": "pending"
+  },
+  {
+    "slug": "thanksgiving-cooking-timeline-checklist",
+    "topic": "Thanksgiving Dinner Cooking Timeline and Grocery Checklist",
+    "primaryKeyword": "thanksgiving cooking timeline checklist",
+    "category": "meal-prep",
+    "evergreen": false,
+    "targetMonths": [10, 11],
+    "status": "pending"
+  },
+  {
+    "slug": "budget-weekly-grocery-list-template",
+    "topic": "Budget-Friendly Weekly Grocery Checklist by Store Aisle",
+    "primaryKeyword": "budget grocery list checklist printable",
+    "category": "meal-prep",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "beginner-kitchen-tools-checklist",
+    "topic": "Essential Kitchen Tools Checklist for Everyday Cooking",
+    "primaryKeyword": "essential kitchen tools checklist",
+    "category": "meal-prep",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "new-year-pantry-reset-checklist",
+    "topic": "New Year Healthy Pantry Reset Checklist",
+    "primaryKeyword": "january pantry reset checklist",
+    "category": "meal-prep",
+    "evergreen": false,
+    "targetMonths": [1, 2],
+    "status": "pending"
+  },
+  {
+    "slug": "beach-vacation-packing-checklist-family",
+    "topic": "Family Beach Vacation Packing Checklist",
+    "primaryKeyword": "beach vacation packing list printable",
+    "category": "travel-packing",
+    "evergreen": false,
+    "targetMonths": [4, 5, 6, 7, 8],
+    "status": "pending"
+  },
+  {
+    "slug": "international-travel-packing-checklist",
+    "topic": "International Travel Packing and Document Checklist",
+    "primaryKeyword": "international travel checklist printable",
+    "category": "travel-packing",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "weekend-road-trip-packing-checklist",
+    "topic": "Weekend Road Trip Packing and Car Safety Checklist",
+    "primaryKeyword": "road trip packing list printable",
+    "category": "travel-packing",
+    "evergreen": false,
+    "targetMonths": [3, 4, 5, 6, 7, 8, 9, 10],
+    "status": "pending"
+  },
+  {
+    "slug": "winter-ski-trip-packing-checklist",
+    "topic": "Winter Getaway and Ski Trip Packing Checklist",
+    "primaryKeyword": "winter vacation packing list printable",
+    "category": "travel-packing",
+    "evergreen": false,
+    "targetMonths": [11, 12, 1, 2],
+    "status": "pending"
+  },
+  {
+    "slug": "europe-spring-carry-on-packing-checklist",
+    "topic": "10-Day Europe Carry-On Packing Checklist for Spring",
+    "primaryKeyword": "europe spring packing list carry on",
+    "category": "travel-packing",
+    "evergreen": false,
+    "targetMonths": [2, 3, 4, 5],
+    "status": "pending"
+  },
+  {
+    "slug": "flying-with-toddler-carry-on-checklist",
+    "topic": "Flying With a Toddler Carry-On Packing Checklist",
+    "primaryKeyword": "toddler airplane packing list printable",
+    "category": "travel-packing",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "cruise-vacation-packing-checklist-essentials",
+    "topic": "Cruise Vacation Packing Checklist and First-Day Bag",
+    "primaryKeyword": "cruise packing checklist printable",
+    "category": "travel-packing",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "camping-checklist-for-beginners",
+    "topic": "Weekend Car Camping Checklist for Beginners",
+    "primaryKeyword": "camping checklist for beginners printable",
+    "category": "travel-packing",
+    "evergreen": false,
+    "targetMonths": [4, 5, 6, 7, 8, 9],
+    "status": "pending"
+  },
+  {
+    "slug": "japan-travel-packing-checklist-10-days",
+    "topic": "10-Day Japan Travel Packing and Prep Checklist",
+    "primaryKeyword": "japan travel packing list checklist",
+    "category": "travel-packing",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "moving-house-checklist-8-week-timeline",
+    "topic": "8-Week Moving House Checklist and Timeline",
+    "primaryKeyword": "moving checklist 8 week timeline printable",
+    "category": "life-organization",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "sunday-life-reset-routine-checklist",
+    "topic": "Calm Sunday Life Reset Routine Checklist",
+    "primaryKeyword": "sunday reset checklist printable",
+    "category": "life-organization",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "new-year-home-and-life-reset-checklist",
+    "topic": "New Year Home, Digital and Budget Reset Checklist",
+    "primaryKeyword": "new year reset checklist printable",
+    "category": "life-organization",
+    "evergreen": false,
+    "targetMonths": [12, 1, 2],
+    "status": "pending"
+  },
+  {
+    "slug": "important-documents-home-binder-checklist",
+    "topic": "Important Documents Home Binder Organization Checklist",
+    "primaryKeyword": "home binder important documents checklist",
+    "category": "life-organization",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "college-dorm-room-packing-checklist",
+    "topic": "College Dorm Room Essentials Packing Checklist",
+    "primaryKeyword": "college dorm packing checklist printable",
+    "category": "life-organization",
+    "evergreen": false,
+    "targetMonths": [6, 7, 8],
+    "status": "pending"
+  },
+  {
+    "slug": "monthly-budget-and-bill-pay-checklist",
+    "topic": "Monthly Budget Review and Bill Pay Checklist",
+    "primaryKeyword": "monthly budget checklist printable",
+    "category": "life-organization",
+    "evergreen": true,
+    "targetMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "status": "pending"
+  },
+  {
+    "slug": "tax-season-document-prep-checklist",
+    "topic": "Tax Season Document Preparation Checklist",
+    "primaryKeyword": "tax prep document checklist printable",
+    "category": "life-organization",
+    "evergreen": false,
+    "targetMonths": [1, 2, 3, 4],
+    "status": "pending"
+  }
+]

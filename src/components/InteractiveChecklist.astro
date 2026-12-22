@@ -1,0 +1,188 @@
+---
+interface ChecklistItem {
+  text: string;
+  note?: string;
+}
+
+interface ChecklistSection {
+  heading: string;
+  estimatedMinutes?: number;
+  items: ChecklistItem[];
+}
+
+interface Props {
+  checklistId: string;
+  sections: ChecklistSection[];
+}
+
+const { checklistId, sections } = Astro.props;
+const totalItems = sections.reduce((sum, sec) => sum + sec.items.length, 0);
+---
+
+<section
+  id="interactive-checklist"
+  class="checklist-panel"
+  data-checklist-root={checklistId}
+  data-total-items={totalItems}
+>
+  <div class="print-only-brand">NeatList • Printable Checklist</div>
+
+  <div class="checklist-panel-head">
+    <div>
+      <span class="kicker">Interactive Tracker</span>
+      <h2>Your Printable Checklist</h2>
+    </div>
+    <div class="checklist-controls">
+      <button
+        id={`check-all-${checklistId}`}
+        type="button"
+        class="btn btn-secondary btn-sm"
+        data-action="check-all"
+      >
+        Check All
+      </button>
+      <button
+        id={`reset-${checklistId}`}
+        type="button"
+        class="btn btn-secondary btn-sm"
+        data-action="reset"
+      >
+        Reset
+      </button>
+      <button
+        id={`print-${checklistId}`}
+        type="button"
+        class="btn btn-primary btn-sm"
+        data-action="print"
+      >
+        Print / Save PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span id={`progress-text-${checklistId}`} data-progress-text>
+        0 of {totalItems} completed
+      </span>
+      <span id={`progress-pct-${checklistId}`} data-progress-pct>0%</span>
+    </div>
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax={totalItems} aria-valuenow="0" data-progress-track>
+      <div class="progress-bar" data-progress-bar></div>
+    </div>
+  </div>
+
+  {sections.map((section, sIndex) => (
+    <div class="checklist-group">
+      <div class="checklist-group-head">
+        <h3>{section.heading}</h3>
+        {section.estimatedMinutes && (
+          <span class="group-time">~{section.estimatedMinutes} min</span>
+        )}
+      </div>
+      <ul class="task-list">
+        {section.items.map((item, iIndex) => {
+          const itemId = `task-${checklistId}-${sIndex}-${iIndex}`;
+          return (
+            <li class="task-item">
+              <label class="task-label" for={itemId}>
+                <input
+                  id={itemId}
+                  type="checkbox"
+                  class="task-checkbox"
+                  data-task-key={`${sIndex}-${iIndex}`}
+                />
+                <span class="task-content">
+                  <span class="task-text">{item.text}</span>
+                  {item.note && <span class="task-note">{item.note}</span>}
+                </span>
+              </label>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ))}
+</section>
+
+<script is:inline>
+  document.querySelectorAll('[data-checklist-root]').forEach((root) => {
+    const id = root.getAttribute('data-checklist-root');
+    const total = Number(root.getAttribute('data-total-items') || '0');
+    const storageKey = `neatlist-progress:${id}`;
+    const checkboxes = Array.from(root.querySelectorAll('.task-checkbox'));
+    const textEl = root.querySelector('[data-progress-text]');
+    const pctEl = root.querySelector('[data-progress-pct]');
+    const barEl = root.querySelector('[data-progress-bar]');
+    const trackEl = root.querySelector('[data-progress-track]');
+
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
+    } catch {
+      saved = {};
+    }
+
+    function updateProgress() {
+      const done = checkboxes.filter((cb) => cb.checked).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      if (textEl) textEl.textContent = `${done} of ${total} completed`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (trackEl) trackEl.setAttribute('aria-valuenow', String(done));
+    }
+
+    function persist() {
+      const state = {};
+      checkboxes.forEach((cb) => {
+        const key = cb.getAttribute('data-task-key');
+        if (key && cb.checked) state[key] = true;
+      });
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(state));
+      } catch {
+        // Ignore storage quota / privacy mode errors
+      }
+    }
+
+    checkboxes.forEach((cb) => {
+      const key = cb.getAttribute('data-task-key');
+      if (key && saved[key]) cb.checked = true;
+      cb.addEventListener('change', () => {
+        persist();
+        updateProgress();
+      });
+    });
+
+    const checkAllBtn = root.querySelector('[data-action="check-all"]');
+    if (checkAllBtn) {
+      checkAllBtn.addEventListener('click', () => {
+        checkboxes.forEach((cb) => {
+          cb.checked = true;
+        });
+        persist();
+        updateProgress();
+      });
+    }
+
+    const resetBtn = root.querySelector('[data-action="reset"]');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        checkboxes.forEach((cb) => {
+          cb.checked = false;
+        });
+        persist();
+        updateProgress();
+      });
+    }
+
+    const printBtn = root.querySelector('[data-action="print"]');
+    if (printBtn) {
+      printBtn.addEventListener('click', () => {
+        window.print();
+      });
+    }
+
+    updateProgress();
+  });
+</script>

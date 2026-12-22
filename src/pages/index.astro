@@ -1,0 +1,174 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ChecklistCard from '../components/ChecklistCard.astro';
+import { CATEGORIES, SITE } from '../config/site';
+
+const allEntries = (await getCollection('checklists')).sort(
+  (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime(),
+);
+
+const featuredEntry =
+  allEntries.find((e) => e.id === 'weekly-cleaning-schedule-for-busy-households') ||
+  allEntries[0];
+
+const categoryCounts = Object.fromEntries(
+  CATEGORIES.map((cat) => [
+    cat.id,
+    allEntries.filter((entry) => entry.data.category === cat.id).length,
+  ]),
+);
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: `${SITE.url}/`,
+  description: SITE.description,
+};
+---
+
+<BaseLayout
+  title={`${SITE.name} — ${SITE.tagline}`}
+  description={SITE.description}
+  canonicalPath="/"
+  ogImage={featuredEntry ? `/pins/${featuredEntry.id}-v1.png` : undefined}
+  jsonLd={websiteSchema}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="kicker">Free Printable &amp; Interactive Guides</span>
+        <h1>Calm checklists for real-life routines.</h1>
+        <p class="hero-lead">
+          Practical weekly cleaning schedules, 2-hour meal prep blueprints, carry-on packing
+          guides, and move-in checklists—ready to check off on your phone or print on one clean sheet.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#latest-checklists" class="btn btn-primary">Browse Checklists</a>
+          {featuredEntry && (
+            <a href={`/checklists/${featuredEntry.id}/`} class="btn btn-secondary">
+              Try Weekly Cleaning Plan
+            </a>
+          )}
+        </div>
+
+        <div class="hero-filters" aria-label="Browse by category">
+          {CATEGORIES.map((cat) => (
+            <a href={`/category/${cat.id}/`} class="filter-pill">
+              {cat.name}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {featuredEntry && (
+        <div class="hero-preview-frame">
+          <a
+            href={`/checklists/${featuredEntry.id}/`}
+            class="hero-preview-card"
+            aria-label={`Open ${featuredEntry.data.title}`}
+          >
+            <img
+              src={`/pins/${featuredEntry.id}-v1.png`}
+              alt={`${featuredEntry.data.title} preview sheet`}
+              width="1000"
+              height="1500"
+            />
+            <div class="hero-preview-caption">
+              <span>Featured Printable</span>
+              <span>Open →</span>
+            </div>
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section section-warm">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="kicker">Explore Topics</span>
+          <h2>Browse by Routine</h2>
+          <p>Every category maps to its own dedicated checklist hub and RSS feed for easy saving.</p>
+        </div>
+      </div>
+
+      <div class="category-grid">
+        {CATEGORIES.map((cat) => (
+          <a
+            href={`/category/${cat.id}/`}
+            class="category-card"
+            style={`--cat-color: ${cat.accent};`}
+          >
+            <div class="category-card-top">
+              <span class="category-swatch" aria-hidden="true"></span>
+              <span class="category-count">
+                {categoryCounts[cat.id]} {categoryCounts[cat.id] === 1 ? 'guide' : 'guides'}
+              </span>
+            </div>
+            <h3>{cat.name}</h3>
+            <p>{cat.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="latest-checklists" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="kicker">Fresh Library</span>
+          <h2>Latest Printable Checklists</h2>
+          <p>Click any sheet to check off tasks live in your browser or print a tidy PDF copy.</p>
+        </div>
+      </div>
+
+      <div class="checklist-grid">
+        {allEntries.map((entry) => (
+          <ChecklistCard entry={entry} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-warm">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="kicker">Why NeatList</span>
+          <h2>Designed to Print, Save &amp; Reuse</h2>
+        </div>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar">
+          <div class="pillar-num">01</div>
+          <h3>Tap Live, No Sign-Up</h3>
+          <p>
+            Every checkbox saves directly in your browser so you can work through packing or
+            cleaning across the week without downloading an app or creating an account.
+          </p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02</div>
+          <h3>Clean Print Styles</h3>
+          <p>
+            Tap Print / Save PDF on any guide to strip menus and sidebars automatically—leaving a
+            crisp worksheet ready for the fridge, clipboard, or moving binder.
+          </p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03</div>
+          <h3>Realistic Timelines</h3>
+          <p>
+            Built around short 15–30 minute sessions and practical formulas rather than impossible
+            all-day marathons, so routines actually stick in busy households.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

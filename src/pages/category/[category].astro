@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChecklistCard from '../../components/ChecklistCard.astro';
+import { CATEGORIES, SITE, type CategoryMeta } from '../../config/site';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((category) => ({
+    params: { category: category.id },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: CategoryMeta;
+}
+
+const { category } = Astro.props;
+const entries = (await getCollection('checklists'))
+  .filter((entry) => entry.data.category === category.id)
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+
+const ogImage = entries[0] ? `/pins/${entries[0].id}-v1.png` : undefined;
+---
+
+<BaseLayout
+  title={`${category.name} Checklists & Printables`}
+  description={category.description}
+  canonicalPath={`/category/${category.id}/`}
+  ogImage={ogImage}
+>
+  <section
+    class="category-hero"
+    style={`--cat-soft: ${category.accentSoft}; --cat-dark: ${category.accentDark};`}
+  >
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>{category.name}</span>
+      </nav>
+      <h1>{category.name}</h1>
+      <p>{category.description}</p>
+      <a href={category.rssPath} class="rss-inline-note">
+        RSS Feed: {SITE.domain}{category.rssPath}
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="kicker">Category Library</span>
+          <h2>
+            {entries.length} {entries.length === 1 ? 'Checklist' : 'Checklists'} Available
+          </h2>
+        </div>
+      </div>
+
+      <div class="checklist-grid">
+        {entries.map((entry) => (
+          <ChecklistCard entry={entry} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

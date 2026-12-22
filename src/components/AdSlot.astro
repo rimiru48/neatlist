@@ -1,0 +1,27 @@
+---
+import { SITE } from '../config/site';
+
+interface Props {
+  slotId?: string;
+  label?: string;
+}
+
+const { slotId = '', label = 'Advertisement' } = Astro.props;
+const shouldRender = Boolean(SITE.adsenseId && slotId);
+---
+
+{shouldRender && (
+  <aside class="ad-slot" aria-label={label}>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={SITE.adsenseId}
+      data-ad-slot={slotId}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    ></ins>
+    <script is:inline>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </aside>
+)}

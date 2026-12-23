@@ -8,7 +8,7 @@ const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const PINS_DIR = path.join(ROOT, 'public', 'pins');
 const CONTENT_DIR = path.join(ROOT, 'src', 'content', 'checklists');
-const SITE_URL = (process.env.SITE_URL || 'https://neatlist.example.com').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://neatlist.rioota48.workers.dev').replace(/\/+$/, '');
 const CATEGORIES = ['home-cleaning', 'meal-prep', 'travel-packing', 'life-organization'];
 
 function assert(condition, message) {

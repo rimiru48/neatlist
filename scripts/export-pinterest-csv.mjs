@@ -8,7 +8,7 @@ const ROOT = path.resolve(__dirname, '..');
 const CONTENT_DIR = path.join(ROOT, 'src', 'content', 'checklists');
 const OUTPUT_PATH = path.join(ROOT, 'generated', 'pinterest-bulk.csv');
 
-const SITE_URL = (process.env.SITE_URL || 'https://neatlist.example.com').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://neatlist.rioota48.workers.dev').replace(/\/+$/, '');
 
 const BOARD_NAMES = {
   'home-cleaning': 'Cleaning Schedules & Home Reset Checklists',

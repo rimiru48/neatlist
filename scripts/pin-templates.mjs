@@ -135,11 +135,11 @@ function collectPreviewItems(data, limit = 6) {
 }
 
 function getDomainLabel() {
-  const siteUrl = process.env.SITE_URL || 'https://neatlist.example.com';
+  const siteUrl = process.env.SITE_URL || 'https://neatlist.rioota48.workers.dev';
   try {
     return new URL(siteUrl).hostname.toUpperCase();
   } catch {
-    return 'NEATLIST.EXAMPLE.COM';
+    return 'NEATLIST.RIOOTA48.WORKERS.DEV';
   }
 }
 

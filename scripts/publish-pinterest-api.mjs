@@ -8,7 +8,7 @@ const ROOT = path.resolve(__dirname, '..');
 const CONTENT_DIR = path.join(ROOT, 'src', 'content', 'checklists');
 const LEDGER_PATH = path.join(ROOT, 'data', 'pinterest-published.json');
 
-const SITE_URL = (process.env.SITE_URL || 'https://neatlist.example.com').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://neatlist.rioota48.workers.dev').replace(/\/+$/, '');
 const BOARD_ENV_MAP = {
   'home-cleaning': 'PINTEREST_BOARD_HOME_CLEANING',
   'meal-prep': 'PINTEREST_BOARD_MEAL_PREP',

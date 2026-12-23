@@ -47,14 +47,14 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-4-hydrogen' }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-4o-mini' }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://neatlist.example.com' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://neatlist.rioota48.workers.dev' }}
         run: |
           COUNT="${{ github.event.inputs.count || '1' }}"
           node scripts/generate-post.mjs --count "$COUNT"
 
       - name: Build Astro site & RSS feeds
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://neatlist.example.com' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://neatlist.rioota48.workers.dev' }}
           PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID || '' }}
           PUBLIC_ADSENSE_ID: ${{ vars.PUBLIC_ADSENSE_ID || '' }}
           PUBLIC_PINTEREST_VERIFY: ${{ vars.PUBLIC_PINTEREST_VERIFY || '' }}
@@ -64,7 +64,7 @@ jobs:
 
       - name: Verify build, PNG dimensions, and RSS compliance
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://neatlist.example.com' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://neatlist.rioota48.workers.dev' }}
         run: npm run verify
 
       - name: Commit & push generated article and pins

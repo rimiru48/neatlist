@@ -20,14 +20,14 @@ export interface CategoryMeta {
 const rawSiteUrl =
   (typeof process !== 'undefined' && process.env.SITE_URL) ||
   import.meta.env.SITE ||
-  'https://neatlist.example.com';
+  'https://neatlist.rioota48.workers.dev';
 
 const normalizedSiteUrl = rawSiteUrl.replace(/\/+$/, '');
 const siteHostname = (() => {
   try {
     return new URL(normalizedSiteUrl).hostname;
   } catch {
-    return 'neatlist.example.com';
+    return 'neatlist.rioota48.workers.dev';
   }
 })();
 
